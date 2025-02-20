@@ -1,6 +1,3 @@
-; TODO
-; 1. Unificar la progressió de la destrucció de la carretara
-
 extensions [gis nw time]
 
 breed [vertices vertex]   ;;the nodes of network
