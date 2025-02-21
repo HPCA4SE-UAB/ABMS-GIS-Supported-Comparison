@@ -1,7 +1,8 @@
 
 export CLASSPATH=.:/home/moreno/mason/mason.22.jar:/home/moreno/mason/geomason.1.7.jar
 #export CLASSPATH=.:/home/moreno/mason/mason.21.jar
-for i in $(ls -d $PWD/jars/*) # a ‘ is a backquote
+#for i in $(ls -d $PWD/jars/*) # a ‘ is a backquote
+for i in $(ls -d /home/moreno/mason/jars/*) # a ‘ is a backquote
 	do
 	export CLASSPATH=${CLASSPATH}:$i
 	done
