@@ -236,16 +236,16 @@ public class RoadTraffic extends DSimState
                     System.out.println("PID:" + getPID() + " RoadTraffic step("+ nsteps + ")... " + hours + ":" + minutes + " " + System.currentTimeMillis());
 
                     // TODO: sleep per poder veure el moviment en el display, treure en la versió final
-                    try {
+                    /* try {
                         Thread.sleep(50);
                     } catch (InterruptedException e) {
                         e.printStackTrace();
-                    }
+                    } */
                     
                     if (nsteps == 1440) // 60*24*1
                     {
-                    state.finish();
-                    return;
+                        state.finish();
+                        return;
                     }
 
                 }
