@@ -1,3 +1,3 @@
 # ABMS-GIS-Supported-Comparison
 # 
-# Frameworks: GAMMA, NetLogo, MesaGeo, GeoMason, DistributedGeoMason, Repast Simphony
+# Frameworks: DistributedGeoMason, GAMA, GeoMason, MesaGeo, Netlogo, Repast Simphony
