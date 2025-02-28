@@ -28,7 +28,7 @@ global {
 	graph the_graph;
 	
 	init {
-		save "GAMA execution trace" to: "gama_trace.txt" rewrite: true format: "text";
+		//save "GAMA execution trace" to: "gama_trace.txt" rewrite: true format: "text";
 		create building from: shape_file_buildings with: [type::string(read ("NATURE"))] {
 			if type="Industrial" {
 				color <- #blue ;
