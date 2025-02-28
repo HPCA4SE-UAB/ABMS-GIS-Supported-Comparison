@@ -1,6 +1,7 @@
 #!/bin/bash
-N_RUN=5
+N_RUN=2
 
+rm roadTraffic/models/gama_trace.txt
 times=()
 for i in $( seq 1 $N_RUN )
 do
@@ -10,5 +11,42 @@ do
     times+=(`expr $endt - $startt`)
 done
 readarray -t sorted < <(printf '%s\n' "${times[@]}" | sort)
-echo -n "GAMA (ms): "
+echo -n "GAMA total time (ms): "
 echo "${sorted[(`expr $N_RUN / 2 + $N_RUN % 2`)]} * 0.000001" | bc
+
+# Initialization of variables
+prev_time=0
+prev_tic=0
+total_diff=0
+count=0
+
+# Loop to read each line from the file
+while IFS= read -r line; do
+  # Extraction of Time machine value using awk
+  current_tic=$(echo "$line" | awk '{print $1}')
+  current_time=$(echo "$line" | awk '{print $3}')
+
+# If it's not the first line, calculate the difference and add it
+  if [[ $(echo "$prev_time != 0" | bc) -eq 1 ]]; then
+    if [[ $(echo "$current_tic >= $prev_tic" | bc) -eq 1 ]]; then
+      diff=$(echo "$current_time - $prev_time" | bc)
+      if [[ $(echo "$diff >= 0" | bc) -eq 1 ]]; then
+        total_diff=$(echo "$total_diff + $diff" | bc)
+        count=$((count + 1))
+      fi
+    fi
+  fi
+
+  # Update the previous time
+  prev_time=$current_time
+  prev_tic=$current_tic
+
+done < roadTraffic/models/gama_trace.txt
+
+# Calculate and display the average time
+if [[ $count -gt 0 ]]; then
+  average_diff=$(echo "scale=2; $total_diff / $count" | bc)
+  echo "GAMA average step (ms): $average_diff"
+else
+  echo "GAMA: not enough data to calculate the average step time."
+fi
