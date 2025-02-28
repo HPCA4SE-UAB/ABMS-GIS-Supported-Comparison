@@ -31,7 +31,6 @@ while IFS= read -r line; do
   current_time=$(echo "$line" | awk '{print $4}')
 
 # If it's not the first line, calculate the difference and add it
-#   if [[ $prev_time -ne 0 ]]; then
   if [[ $(echo "$prev_time != 0" | bc) -eq 1 ]]; then
     diff=$(echo "$current_time - $prev_time" | bc)
     if [[ $(echo "$diff >= 0" | bc) -eq 1 ]]; then
