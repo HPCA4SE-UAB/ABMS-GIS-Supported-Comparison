@@ -9,7 +9,7 @@ for i in $(ls -d $PWD/jars/*) # a ‘ is a backquote
         done
 
 2. Compilar amb: javac Agent.java AStar.java RoadTraffic.java
-3. Executar amb: ../openmpi-4.0.5/install/bin/mpirun -np 4 java RoadTraffic
+3. Executar amb: ../../../../openmpi-4.0.5/install/bin/mpirun -np 4 java RoadTraffic
 4. En la carpeta display
 5. javac RoadTrafficProxy.java RoadTrafficProxyWithUI.java
 6. java RoadTrafficProxyWithUI
