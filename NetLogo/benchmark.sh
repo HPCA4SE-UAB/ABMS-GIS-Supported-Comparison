@@ -27,10 +27,8 @@ count=0
 # Loop to read each line from the file
 while IFS= read -r line; do
   # Extraction of "System time" value using awk
-  #current_time=$(echo "$line" | awk '{for (i=1; i<=NF; i++) if ($i == "time:" {print $(i+1); exit}}')
   current_time=$(echo "$line" | awk '{print $4}')
-
-# If it's not the first line, calculate the difference and add it
+  # If it's not the first line, calculate the difference and add it
   if [[ $(echo "$prev_time != 0" | bc) -eq 1 ]]; then
     diff=$(echo "$current_time - $prev_time" | bc)
     if [[ $(echo "$diff >= 0" | bc) -eq 1 ]]; then
@@ -38,10 +36,8 @@ while IFS= read -r line; do
       count=$((count + 1))
     fi
   fi
-
   # Update the previous time
   prev_time=$current_time
-
 done < output.txt
 
 # Calculate and display the average time
