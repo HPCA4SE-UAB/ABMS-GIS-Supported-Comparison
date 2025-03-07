@@ -1,4 +1,8 @@
 #!/bin/bash
+
+#Adapt the following lines to your own paths
+masonpath=/home/moreno/mason
+
 N_RUN=2
 max_rang=4
 rm output.txt
@@ -8,7 +12,7 @@ for i in $( seq 1 $N_RUN )
 do
     rm outputfolder -rf
     startt=`date +%s%N`
-    /home/moreno/mason/openmpi-4.0.5/install/bin/mpirun -np $max_rang -output-filename outputfolder java RoadTraffic 
+    $masonpath/openmpi-4.0.5/install/bin/mpirun -np $max_rang -output-filename outputfolder java RoadTraffic 
     endt=`date +%s%N`
     times+=(`expr $endt - $startt`)
 
