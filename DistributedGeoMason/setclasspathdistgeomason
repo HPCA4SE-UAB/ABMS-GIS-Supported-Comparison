@@ -1,6 +1,7 @@
-export CLASSPATH=.:/home/moreno/mason/mason.21.jar:/home/moreno/mason/distributed-mason.1.jar:/home/moreno/mason/geomason.1.7.jar:/home/moreno/mason/distributed-geomason.1.0.jar:
-#for i in $(ls -d $PWD/jars/*) # a ‘ is a backquote
-for i in $(ls -d /home/moreno/mason/jars/*) # a ‘ is a backquote
+#Adapt the following lines to your own paths
+masonpath=/home/moreno/mason
+export CLASSPATH=.:$masonpath/mason.22.jar:$masonpath/distributed-mason.1.jar:$masonpath/geomason.1.7.jar:$masonpath/distributed-geomason.1.0.jar:
+for i in $(ls -d $masonpath/jars/*) # a ‘ is a backquote
 	do
 	export CLASSPATH=${CLASSPATH}:$i
 	done
