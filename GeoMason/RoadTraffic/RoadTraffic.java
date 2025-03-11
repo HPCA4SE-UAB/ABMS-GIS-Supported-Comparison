@@ -212,7 +212,7 @@ public class RoadTraffic extends SimState
                    
                     int hours = (int)((time / 60) % 24);
                     int minutes = (int)(time % 60.0);      
-                    System.out.printf("RoadTraffic.step(%d)[%s]Time %02d:%02d %d\n", nsteps, (gstate.getGoToWork())?"ToWork":"ToHome", hours, minutes, System.currentTimeMillis());
+                    System.out.printf("RoadTraffic.step(%d)[%s]Time %02d:%02d %d\n", nsteps, (gstate.getGoToWork())?"ToWork":"ToHome", hours, minutes, System.nanoTime());
                 
                     if (nsteps == 1440) // 60*24*1
                         {
