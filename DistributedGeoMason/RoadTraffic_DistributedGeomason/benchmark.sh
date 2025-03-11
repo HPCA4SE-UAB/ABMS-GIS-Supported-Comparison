@@ -49,7 +49,7 @@ done < output.txt
 
 # Calculate and display the average time
 if [[ $count -gt 0 ]]; then
-  average_diff=$(echo "scale=2; $total_diff / $count" | bc)
+  average_diff=$(echo "scale=2; $total_diff / ($count*1000000)" | bc)
   echo "Distributed GeoMason average step (ms): $average_diff"
 else
   echo "Distributed GeoMason: not enough data to calculate the average step time."

@@ -233,7 +233,7 @@ public class RoadTraffic extends DSimState
                     int hours = (int)((time / 60) % 24);
                     int minutes = (int)(time % 60.0);      
                     
-                    System.out.println("PID:" + getPID() + " RoadTraffic step("+ nsteps + ")... " + hours + ":" + minutes + " " + System.currentTimeMillis());
+                    System.out.println("PID:" + getPID() + " RoadTraffic step("+ nsteps + ")... " + hours + ":" + minutes + " " + System.nanoTime());
 
                     // TODO: sleep per poder veure el moviment en el display, treure en la versió final
                     /* try {
