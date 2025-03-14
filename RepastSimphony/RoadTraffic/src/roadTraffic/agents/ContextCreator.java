@@ -160,7 +160,9 @@ public class ContextCreator implements ContextBuilder {
 
 	public void step() {
 	    // my " global " behavior
-		System.out.println(System.currentTimeMillis());
+		ISchedule schedule = RunEnvironment.getInstance().getCurrentSchedule();
+		double minuteTot = schedule.getTickCount();
+		System.out.println("Time: " + minuteTot + " " + System.nanoTime());
 	}
 	
 	
