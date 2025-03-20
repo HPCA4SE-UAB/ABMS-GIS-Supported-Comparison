@@ -253,7 +253,7 @@ public class Agent extends DGeomSteppable
         //System.out.println("PID:" + gstate.getPID() +  " ID:" + this.toIDString() + " Agent step " + pathDirection + " " + hours + ":" + minutes);
 
         // Route is calculated at the beginning of every day
-        if (hoursminutes == 0.0) findNewAStarPath(gstate);
+        if (hoursminutes == 0.1) findNewAStarPath(gstate);
 
         // check that we've been placed on an Edge
         //System.out.println("reachedDestination: " + reachedDestination);
@@ -264,11 +264,11 @@ public class Agent extends DGeomSteppable
                 reachedDestination = false;
                 if (toWork){
                     //System.out.println("updatePosition(workBuildingCoordinate)");
-                    updatePosition(gstate, workBuildingCoordinate);
+                    updatePositionDestination(gstate, workBuildingCoordinate);
                     pathDirection = -1;
                 }else{
                     //System.out.println("updatePosition(homeBuildingCoordinate)");
-                    updatePosition(gstate, homeBuildingCoordinate);
+                    updatePositionDestination(gstate, homeBuildingCoordinate);
                     pathDirection = 1;
                 }
             return;
@@ -318,7 +318,18 @@ public class Agent extends DGeomSteppable
         }
 
         }
+        
+        public void updatePositionDestination(RoadTraffic state, Coordinate c)
+        {	       
+		jtsCoordinate = new Double2D(c.x, c.y);
+	      
+		pointMoveTo.setCoordinate(c);
+		mg.getGeometry().apply(pointMoveTo);
+		mg.geometry.geometryChanged();	
+		Double2D toP = jtsToPartitionSpace(state, c);
 
+		state.agents.moveAgent(toP, this);
+        }
 
     /** move the agent to the given coordinates */
     public void updatePosition(RoadTraffic state, Coordinate c)
@@ -337,7 +348,7 @@ public class Agent extends DGeomSteppable
         GeomPlanarGraphEdge currentEdge = state.coordToEdges.get(c);
 
         if (lastEdge != currentEdge){ 
-//            System.out.println("PID:" + state.getPID() +  " ID:" + this.toIDString() + " updatePosition " + c + " " + currentEdge);
+            //System.out.println("PID:" + state.getPID() +  " ID:" + this.toIDString() + " updatePosition " + c + " " + currentEdge);
 
             if (currentEdge == null) {
                 System.out.println("PID:" + state.getPID() +  " ID:" + this.toIDString() + " currentEdge is null "); //TODO: Per què passa a vegades?
