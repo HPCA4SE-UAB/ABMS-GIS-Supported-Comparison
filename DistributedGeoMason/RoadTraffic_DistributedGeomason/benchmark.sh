@@ -12,7 +12,7 @@ for i in $( seq 1 $N_RUN )
 do
     rm outputfolder -rf
     startt=`date +%s%N`
-    $masonpath/openmpi-4.0.5/install/bin/mpirun -np $max_rang -output-filename outputfolder java RoadTraffic 
+    $masonpath/openmpi-4.0.5/install/bin/mpirun -np $max_rang -output-filename outputfolder java --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.math=ALL-UNNAMED  --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.text=ALL-UNNAMED --add-opens=java.desktop/java.awt.geom=ALL-UNNAMED RoadTraffic 
     endt=`date +%s%N`
     times+=(`expr $endt - $startt`)
 
