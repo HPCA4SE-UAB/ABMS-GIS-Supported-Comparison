@@ -10,9 +10,21 @@ do
     endt=`date +%s%N`
     times+=(`expr $endt - $startt`)
 done
+
+# Calculate the median
 readarray -t sorted < <(printf '%s\n' "${times[@]}" | sort)
-echo -n "GeoMason total time (ms): "
+echo -n "GeoMason median total time (ms): "
 echo "${sorted[(`expr $N_RUN / 2 + $N_RUN % 2`)]} * 0.000001" | bc
+
+# Calculate the average (mean)
+sum=0
+for time in "${times[@]}"; do
+  sum=$(echo "$sum + $time" | bc)
+done
+average=$(echo "scale=6; $sum / $N_RUN" | bc) # scale=6 for more precision
+
+echo -n "GeoMason average total time (ms): "
+echo "$average * 0.000001" | bc
 
 # Initialization of variables
 prev_time=0
