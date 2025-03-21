@@ -20,9 +20,21 @@ do
       cat "outputfolder/1/rank.${i}/stdout" | grep RoadTraffic >> output.txt
     done
 done
+
+# Calculate the median
 readarray -t sorted < <(printf '%s\n' "${times[@]}" | sort)
-echo -n "Distributed GeoMason (ms): "
+echo -n "Distributed GeoMason median total time (ms): "
 echo "${sorted[(`expr $N_RUN / 2 + $N_RUN % 2`)]} * 0.000001" | bc
+
+# Calculate the average (mean)
+sum=0
+for time in "${times[@]}"; do
+  sum=$(echo "$sum + $time" | bc)
+done
+average=$(echo "scale=6; $sum / $N_RUN" | bc) # scale=6 for more precision
+
+echo -n "Distributed GeoMason average total time (ms): "
+echo "$average * 0.000001" | bc
 
 
 # Initialization of variables
