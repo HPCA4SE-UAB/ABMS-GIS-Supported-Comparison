@@ -30,10 +30,23 @@ average=$(echo "scale=6; $sum / $N_RUN" | bc) # scale=6 for more precision
 echo -n "NetLogo average total time (ms): "
 echo "$average * 0.000001" | bc
 
+# Calculate the standard deviation
+sum_squares=0
+for time in "${times[@]}"; do
+  diff=$(echo "scale=6; $time - $average" | bc)
+  sum_squares=$(echo "scale=6; $sum_squares + ($diff * $diff)" | bc)
+done
+variance=$(echo "scale=6; $sum_squares / ($N_RUN - 1)" | bc) # Using N-1 for sample standard deviation
+std_dev=$(echo "scale=6; sqrt($variance)" | bc -l) # -l to load math library
+
+echo -n "NetLogo standard deviation (ms): "
+echo "$std_dev * 0.000001" | bc
+
 # Initialization of variables
 prev_time=0
 total_diff=0
 count=0
+declare -a diff_array
 
 # Loop to read each line from the file
 while IFS= read -r line; do
@@ -44,6 +57,7 @@ while IFS= read -r line; do
     diff=$(echo "$current_time - $prev_time" | bc)
     if [[ $(echo "$diff >= 0" | bc) -eq 1 ]]; then
       total_diff=$(echo "$total_diff + $diff" | bc)
+      diff_array+=("$diff")
       count=$((count + 1))
     fi
   fi
@@ -51,10 +65,20 @@ while IFS= read -r line; do
   prev_time=$current_time
 done < output.txt
 
-# Calculate and display the average time
+# Calculate and display the average and standard deviation time
 if [[ $count -gt 0 ]]; then
+  # Calculate the average
   average_diff=$(echo "scale=2; ($total_diff * 1000) / $count" | bc)
   echo "NetLogo average step (ms): $average_diff"
+  # Calculate the standard deviation
+  sum_squares=0
+  for diff in "${diff_array[@]}"; do
+    dev=$(echo "scale=6; $diff - $(echo "$average_diff * 1000000" | bc)" | bc)
+    sum_squares=$(echo "scale=6; $sum_squares + ($dev * $dev)" | bc)
+  done
+  variance=$(echo "scale=6; $sum_squares / ($count - 1)" | bc)
+  std_dev=$(echo "scale=6; sqrt($variance)" | bc -l)
+  echo "NetLogo standard deviation (ms): $(echo "$std_dev / 1000000" | bc)"
 else
   echo "NetLogo: not enough data to calculate the average step time."
 fi
