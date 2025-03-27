@@ -24,7 +24,7 @@ run_repast_simphony() {
     -pinput ../localParamFile.txt
 }
 
-N_RUN=2
+N_RUN=5
 instance=0
 instanceDir="instance_"$instance
 begin=1
