@@ -3,7 +3,7 @@
 #Adapt the following lines to your own paths
 masonpath=/home/moreno/mason
 
-N_RUN=2
+N_RUN=5
 max_rang=4
 rm output.txt
 
