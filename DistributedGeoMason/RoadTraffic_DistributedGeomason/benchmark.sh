@@ -16,7 +16,7 @@ do
     endt=`date +%s%N`
     times+=(`expr $endt - $startt`)
 
-    for i in $(seq 0 "$max_rang"); do
+    for i in $(seq 0 "$((max_rang - 1))"); do
       cat "outputfolder/1/rank.${i}/stdout" | grep RoadTraffic >> output.txt
     done
 done
