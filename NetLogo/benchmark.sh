@@ -1,5 +1,5 @@
 #!/bin/bash
-N_RUN=2
+N_RUN=5
 LAUNCHER="./NetLogo-6.4.0-64/netlogo-headless.sh"
 MODEL="RoadTraffic.nlogo"
 PARAM="parameters.xml"
