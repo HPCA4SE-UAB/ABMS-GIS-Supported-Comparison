@@ -1,5 +1,5 @@
 #!/bin/bash
-N_RUN=2
+N_RUN=5
 
 rm output.txt output_.txt
 times=()
