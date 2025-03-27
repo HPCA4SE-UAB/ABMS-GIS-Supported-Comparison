@@ -1,5 +1,5 @@
 #!/bin/bash
-N_RUN=2
+N_RUN=5
 
 rm roadTraffic/models/gama_trace.txt
 times=()
