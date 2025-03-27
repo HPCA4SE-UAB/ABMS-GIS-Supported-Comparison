@@ -26,6 +26,18 @@ average=$(echo "scale=6; $sum / $N_RUN" | bc) # scale=6 for more precision
 echo -n "GAMA average total time (ms): "
 echo "$average * 0.000001" | bc
 
+# Calculate the standard deviation
+sum_squares=0
+for time in "${times[@]}"; do
+  diff=$(echo "scale=6; $time - $average" | bc)
+  sum_squares=$(echo "scale=6; $sum_squares + ($diff * $diff)" | bc)
+done
+variance=$(echo "scale=6; $sum_squares / ($N_RUN - 1)" | bc) # Using N-1 for sample standard deviation
+std_dev=$(echo "scale=6; sqrt($variance)" | bc -l) # -l to load math library
+
+echo -n "GAMA standard deviation (ms): "
+echo "$std_dev * 0.000001" | bc
+
 # Initialization of variables
 prev_time=0
 prev_tic=0
