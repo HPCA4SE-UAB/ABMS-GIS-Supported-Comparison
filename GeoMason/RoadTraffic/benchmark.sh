@@ -1,42 +1,42 @@
 #!/bin/bash
-# N_RUN=5
+N_RUN=5
 
-# rm output.txt output_.txt
-# times=()
-# for i in $( seq 1 $N_RUN )
-# do
-#     startt=`date +%s%N`
-#     java RoadTraffic >> output.txt
-#     endt=`date +%s%N`
-#     times+=(`expr $endt - $startt`)
-# done
+rm output.txt output_.txt
+times=()
+for i in $( seq 1 $N_RUN )
+do
+    startt=`date +%s%N`
+    java RoadTraffic >> output.txt
+    endt=`date +%s%N`
+    times+=(`expr $endt - $startt`)
+done
 
-# # Calculate the median
-# readarray -t sorted < <(printf '%s\n' "${times[@]}" | sort)
-# echo -n "GeoMason median total time (ms): "
-# echo "${sorted[(`expr $N_RUN / 2 + $N_RUN % 2`)]} * 0.000001" | bc
+# Calculate the median
+readarray -t sorted < <(printf '%s\n' "${times[@]}" | sort)
+echo -n "GeoMason median total time (ms): "
+echo "${sorted[(`expr $N_RUN / 2 + $N_RUN % 2`)]} * 0.000001" | bc
 
-# # Calculate the average (mean)
-# sum=0
-# for time in "${times[@]}"; do
-#   sum=$(echo "$sum + $time" | bc)
-# done
-# average=$(echo "scale=6; $sum / $N_RUN" | bc) # scale=6 for more precision
+# Calculate the average (mean)
+sum=0
+for time in "${times[@]}"; do
+  sum=$(echo "$sum + $time" | bc)
+done
+average=$(echo "scale=6; $sum / $N_RUN" | bc) # scale=6 for more precision
 
-# echo -n "GeoMason average total time (ms): "
-# echo "$average * 0.000001" | bc
+echo -n "GeoMason average total time (ms): "
+echo "$average * 0.000001" | bc
 
-# # Calculate the standard deviation
-# sum_squares=0
-# for time in "${times[@]}"; do
-#   diff=$(echo "scale=6; $time - $average" | bc)
-#   sum_squares=$(echo "scale=6; $sum_squares + ($diff * $diff)" | bc)
-# done
-# variance=$(echo "scale=6; $sum_squares / ($N_RUN - 1)" | bc) # Using N-1 for sample standard deviation
-# std_dev=$(echo "scale=6; sqrt($variance)" | bc -l) # -l to load math library
+# Calculate the standard deviation
+sum_squares=0
+for time in "${times[@]}"; do
+  diff=$(echo "scale=6; $time - $average" | bc)
+  sum_squares=$(echo "scale=6; $sum_squares + ($diff * $diff)" | bc)
+done
+variance=$(echo "scale=6; $sum_squares / ($N_RUN - 1)" | bc) # Using N-1 for sample standard deviation
+std_dev=$(echo "scale=6; sqrt($variance)" | bc -l) # -l to load math library
 
-# echo -n "GeoMason standard deviation (ms): "
-# echo "$std_dev * 0.000001" | bc
+echo -n "GeoMason standard deviation (ms): "
+echo "$std_dev * 0.000001" | bc
 
 # Initialization of variables
 prev_time=0
@@ -44,7 +44,7 @@ total_diff=0
 count=0
 declare -a diff_array
 
-# grep RoadTraffic.step output.txt > output_.txt
+grep RoadTraffic.step output.txt > output_.txt
 
 # Loop to read each line from the file
 while IFS= read -r line; do
