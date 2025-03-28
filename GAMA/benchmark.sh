@@ -77,12 +77,12 @@ if [[ $count -gt 0 ]]; then
   # Calculate the standard deviation
   sum_squares=0
   for diff in "${diff_array[@]}"; do
-    dev=$(echo "scale=6; $diff - $(echo "$average_diff * 1000000" | bc)" | bc)
+    dev=$(echo "scale=6; $diff - $average_diff" | bc)
     sum_squares=$(echo "scale=6; $sum_squares + ($dev * $dev)" | bc)
   done
   variance=$(echo "scale=6; $sum_squares / ($count - 1)" | bc)
   std_dev=$(echo "scale=6; sqrt($variance)" | bc -l)
-  echo "GAMA standard deviation (ms): $(echo "$std_dev / 1000000" | bc)"
+  echo "GAMA standard deviation (ms): $std_dev"
 else
   echo "GAMA: not enough data to calculate the average step time."
 fi
