@@ -73,7 +73,7 @@ if [[ $count -gt 0 ]]; then
   # Calculate the standard deviation
   sum_squares=0
   for diff in "${diff_array[@]}"; do
-    dev=$(echo "scale=6; $diff - $average_diff" | bc)
+    dev=$(echo "scale=6; $diff - $(echo "$average_diff / 1000" | bc)" | bc)
     sum_squares=$(echo "scale=6; $sum_squares + ($dev * $dev)" | bc)
   done
   variance=$(echo "scale=6; $sum_squares / ($count - 1)" | bc)
