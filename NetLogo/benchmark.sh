@@ -78,7 +78,7 @@ if [[ $count -gt 0 ]]; then
   done
   variance=$(echo "scale=6; $sum_squares / ($count - 1)" | bc)
   std_dev=$(echo "scale=6; sqrt($variance)" | bc -l)
-  echo "NetLogo standard deviation (ms): $(echo "$std_dev * 1000" | bc)"
+  echo "NetLogo standard deviation (ms): $(echo "scale=2; $std_dev * 1000" | bc)"
 else
   echo "NetLogo: not enough data to calculate the average step time."
 fi
