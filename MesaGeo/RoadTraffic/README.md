@@ -25,7 +25,7 @@ First install the dependencies:
 python3 -m pip install -r requirements.txt
 ```
 
-Then run the model:
+Then run the model (execute app.py for benchmarking, change app.py with app.py.orig for running with UI by next command):
 
 ```bash
 solara run app.py -- --campus ub
