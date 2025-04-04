@@ -24,11 +24,16 @@ First install the dependencies:
 ```bash
 python3 -m pip install -r requirements.txt
 ```
+Options to run the model:
 
-Then run the model (execute app.py for benchmarking, change app.py with app.py.orig for running with UI by next command):
+1) Run the model in benchmarking mode:
+
+python3 ./app.py --campus ub
+
+2) Run the model with UI:
 
 ```bash
-solara run app.py -- --campus ub
+solara run app_orig.py -- --campus ub
 ```
 
 Change `ub` to `gmu` for a different campus map.
