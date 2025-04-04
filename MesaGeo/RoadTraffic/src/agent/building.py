@@ -25,7 +25,7 @@ class Building(mg.GeoAgent):
         self.entrance = None
         self.name = str(uuid.uuid4())
 #        self.function = randrange(3)
-        print(self.unique_id, nature[self.unique_id-1]) # TODO: Debug
+#        print(self.unique_id, nature[self.unique_id-1]) # TODO: Debug
         if nature[self.unique_id-1] == "Industrial":
             self.function = 1
         else:
