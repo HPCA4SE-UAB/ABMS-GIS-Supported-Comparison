@@ -16,7 +16,7 @@ import random
 random.seed(42)
 def runthemodel():
     model=AgentsAndNetworks()
-    for i in range(0, 100):
+    for i in range(0, 1440):
       model.step()
 seed = random.randint(1, 10000)
 """
@@ -68,6 +68,7 @@ if __name__ == "__main__":
     }
 #    model = AgentsAndNetworks()
 
+# Run 2 times x 100 models of 1440 steps
     n_run = 100
     tt = timeit.Timer('runthemodel()',setup) 
     a = tt.repeat(n_run, 1)
@@ -79,16 +80,3 @@ if __name__ == "__main__":
     median_time = sorted(a)[n_run // 2 + n_run % 2]
     print("Mesa RoadTraffic (ms):", median_time*1e3)
 
-    page = SolaraViz(
-        model,
-        [
-            make_geospace_component(agent_draw, zoom=campus_params[campus]["zoom"]),
-            make_plot_clock,
-            make_plot_component(["status_home", "status_work", "status_traveling"]),
-            #make_plot_component(["friendship_home", "friendship_work"]),
-        ],
-        name="Agents and Networks",
-        model_params=model_params,
-    )
-
-    page  # noqa
