@@ -5,6 +5,21 @@ from mesa_geo.visualization import make_geospace_component
 from src.model.model import AgentsAndNetworks
 from src.visualization.utils import agent_draw, make_plot_clock
 
+import timeit
+import gc
+
+setup = """
+gc.enable()
+from src.model.model import AgentsAndNetworks
+
+import random
+random.seed(42)
+def runthemodel():
+    model=AgentsAndNetworks()
+    for i in range(0, 1440):
+      model.step()
+seed = random.randint(1, 10000)
+"""
 
 #def parse_args():
 #    campus = "ub"
@@ -51,17 +66,17 @@ if __name__ == "__main__":
             step=0.1,
         ),
     }
-    model = AgentsAndNetworks()
-    page = SolaraViz(
-        model,
-        [
-            make_geospace_component(agent_draw, zoom=campus_params[campus]["zoom"]),
-            make_plot_clock,
-            make_plot_component(["status_home", "status_work", "status_traveling"]),
-            #make_plot_component(["friendship_home", "friendship_work"]),
-        ],
-        name="Agents and Networks",
-        model_params=model_params,
-    )
+#    model = AgentsAndNetworks()
 
-    page  # noqa
+# Run 2 times x 100 models of 1440 steps
+    n_run = 100
+    tt = timeit.Timer('runthemodel()',setup) 
+    a = tt.repeat(n_run, 1)
+    median_time = sorted(a)[n_run // 2 + n_run % 2]
+    print("Mesa RoadTraffic (ms):", median_time*1e3)
+
+    tt = timeit.Timer('runthemodel()',setup)
+    a = tt.repeat(n_run, 1)
+    median_time = sorted(a)[n_run // 2 + n_run % 2]
+    print("Mesa RoadTraffic (ms):", median_time*1e3)
+
