@@ -26,9 +26,12 @@ python3 -m pip install -r requirements.txt
 ```
 Options to run the model:
 
-1) Run the model in benchmarking mode:
+1) Run the model in benchmarking mode (log=1 variable in app2.py needed):
 
-python3 ./app.py --campus ub
+python3 ./app2.py --campus ub
+
+or try benchmarking with multiple executions with:
+./benchmark.sh
 
 2) Run the model with UI:
 
