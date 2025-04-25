@@ -1,7 +1,7 @@
 #!/bin/bash
 
 #Adapt the following lines to your own paths
-masonpath=/home/moreno/mason
+masonpath=/home/josep/soft
 
 N_RUN=2
 max_rang=4
@@ -12,11 +12,11 @@ for i in $( seq 1 $N_RUN )
 do
     rm outputfolder -rf
     startt=`date +%s%N`
-    $masonpath/openmpi-4.0.5/install/bin/mpirun -np $max_rang -output-filename outputfolder java RoadTraffic 
+    $masonpath/ompi/bin/mpirun -np $max_rang -output-filename outputfolder java --add-opens=java.base/java.lang=ALL-UNNAMED --add-opens=java.base/java.math=ALL-UNNAMED --add-opens=java.base/java.util=ALL-UNNAMED --add-opens=java.base/java.util.concurrent=ALL-UNNAMED --add-opens=java.base/java.net=ALL-UNNAMED --add-opens=java.base/java.text=ALL-UNNAMED --add-opens=java.desktop/java.awt.geom=ALL-UNNAMED RoadTraffic 
     endt=`date +%s%N`
     times+=(`expr $endt - $startt`)
 
-    for i in $(seq 0 "$max_rang"); do
+    for i in $(seq 0 "$((--max_rang))"); do
       cat "outputfolder/1/rank.${i}/stdout" | grep RoadTraffic >> output.txt
     done
 done
