@@ -1,10 +1,10 @@
 #!/bin/bash
 #Follow the following steps to run the benchmark
 #1. Configure in Repast Simphony the scenario to run in batch mode
-#2. Run the Batch RoadTRaffic Model in Repast Simphony
-#3. Run the batch (this will create a foleder like /tmp/simphony_model_1742464929126)
+#2. In UI push Button "Create Model Archive for Batch runs"
+#3. In Batch output directory unzip via jar the file complete_model.jar
 #4. Copy this script to the folder created in step 3 and give execution permissions
-#5. Go there and run the script ./benchmark.sh
+#5. Go there and run the script ./benchmark.sh 
 #6. The script will run the model N_RUN times and will output the total time and the average time per step
 
 run_repast_simphony() {
