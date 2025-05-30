@@ -8,6 +8,7 @@ import java.util.List;
 import javax.measure.quantity.Time;
 
 import static java.lang.Math.min;
+import java.lang.Math;
 
 import org.locationtech.jts.geom.Coordinate;
 import org.locationtech.jts.geom.GeometryFactory;
