@@ -256,9 +256,9 @@ public class ContextCreator implements ContextBuilder {
 					context.add(agent);
 					geography.move(agent, geom);
 				}
-				else{
-					System.out.println("Error creating agent for  " + geom);
-				}				
+				// else{
+				// 	System.out.println("Error creating agent for  " + geom);
+				// }				
 				
 			}
 
