@@ -44,9 +44,10 @@ public class PersonAgent {
 	Coordinate pastCoord = null;
 	double speed = 0; //km/h
 	double degradation = 0.001;
+	int id = 0;
 	
 	
-	public PersonAgent(RoadAgent _start, RoadAgent _stop, ResidentialAgent _home, IndustrialAgent _work, Network _net) {
+	public PersonAgent(RoadAgent _start, RoadAgent _stop, ResidentialAgent _home, IndustrialAgent _work, Network _net, int _id) {
 		start = _start;
 		stop = _stop;
 		home = _home;
@@ -55,6 +56,7 @@ public class PersonAgent {
 		startToWork = RandomHelper.nextIntFromTo(6*60,8*60);
 		startToHome = RandomHelper.nextIntFromTo(17*60,19*60);
 		speed = RandomHelper.nextDoubleFromTo(5,10);
+		id = _id;
 	}
 
 	private void getPath() {
