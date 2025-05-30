@@ -167,7 +167,8 @@ public class PersonAgent {
 				path.get(pathi).setWeight(min(2,path.get(pathi).getWeight() + degradation));
 				pastMinute = minuteTot;
 				pastCoord = coord;
-			} else if ( Geodesic.WGS84.Inverse(pastCoord.y, pastCoord.x, coord.y, coord.x).s12 < (((minuteTot-pastMinute)/60)*speed*1000)) {			
+			//} else if ( Geodesic.WGS84.Inverse(pastCoord.y, pastCoord.x, coord.y, coord.x).s12 < (((minuteTot-pastMinute)/60)*speed*1000)) {			
+			} else if (    Math.sqrt(Math.pow(coord.x-pastCoord.x,2)+Math.pow(coord.y-pastCoord.y,2))  < (((minuteTot-pastMinute)/60)*speed*1000)) {			
 				//Road degradation				
 				path.get(pathi).setWeight(min(2,path.get(pathi).getWeight() + degradation));
 				pastMinute = minuteTot;
@@ -203,7 +204,8 @@ public class PersonAgent {
 				path.get(pathi).setWeight(min(2,path.get(pathi).getWeight() + degradation));
 				pastMinute = minuteTot;
 				pastCoord = coord;
-			} else if ( Geodesic.WGS84.Inverse(pastCoord.y, pastCoord.x, coord.y, coord.x).s12 < (((minuteTot-pastMinute)/60)*speed*1000)) {			
+			//} else if ( Geodesic.WGS84.Inverse(pastCoord.y, pastCoord.x, coord.y, coord.x).s12 < (((minuteTot-pastMinute)/60)*speed*1000)) {			
+			} else if ( Math.sqrt(Math.pow(coord.x-pastCoord.x,2)+Math.pow(coord.y-pastCoord.y,2)) < (((minuteTot-pastMinute)/60)*speed*1000)) {			
 				//Road degradation				
 				path.get(pathi).setWeight(min(2,path.get(pathi).getWeight() + degradation));
 				pastMinute = minuteTot;
