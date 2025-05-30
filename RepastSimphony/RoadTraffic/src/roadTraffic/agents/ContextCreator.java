@@ -8,6 +8,7 @@ import java.net.URL;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Iterator;
+import java.lang.Math;
 
 import org.geotools.coverage.Category;
 import org.geotools.data.shapefile.ShapefileDataStore;
