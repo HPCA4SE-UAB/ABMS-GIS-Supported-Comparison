@@ -273,7 +273,7 @@ end
 to move-people
   ask persons [
     ;show (word "Objective: " objective " Ticks: " ticks " start-work:end-work " start-work ":" end-work)
-    ifelse objective = "resting" [
+    ifelse objective = "resting" and path-to-living-place != false[
       ifelse (actual-position != living-place) and (actual-position != ([centroid] of living-place)) [
         let next-position (item (actual-position-index + 1) path-to-living-place)
         ifelse ( (distance-factor * (distance next-position)) <= (speed * position-steps * 60.0))[ ;ticks en minuts
