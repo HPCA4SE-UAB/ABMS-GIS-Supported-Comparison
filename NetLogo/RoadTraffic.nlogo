@@ -53,12 +53,18 @@ to setup
 
   ; Note that setting the coordinate system here is optional, as
   ; long as all of your datasets use the same coordinate system.
-  gis:load-coordinate-system (word "includes/road2.prj")
+  ;gis:load-coordinate-system (word "includes/road2.prj")
+  gis:load-coordinate-system (word "includes/roads_viena_d.prj")
+
 
   ; Load all of our datasets
-  set road-dataset gis:load-dataset "includes/road2.shp"
-  set building-dataset gis:load-dataset "includes/building2.shp"
-  set bounds-dataset gis:load-dataset "includes/bounds2.shp"
+  ;set road-dataset gis:load-dataset "includes/road2.shp"
+  ;set building-dataset gis:load-dataset "includes/building2.shp"
+  ;set bounds-dataset gis:load-dataset "includes/bounds2.shp"
+  set road-dataset gis:load-dataset "includes/roads_viena_d.shp"
+  set building-dataset gis:load-dataset "includes/buildings_viena_d.shp"
+  set bounds-dataset gis:load-dataset "includes/bounds_viena_d.shp"
+
 
   ; Set the world envelope to the union of all of our dataset's envelopes
   gis:set-world-envelope (gis:envelope-union-of (gis:envelope-of road-dataset)
