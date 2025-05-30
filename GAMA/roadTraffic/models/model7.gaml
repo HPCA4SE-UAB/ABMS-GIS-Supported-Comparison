@@ -8,9 +8,13 @@
 model tutorial_gis_city_traffic
 
 global {
-	file shape_file_buildings <- file("../includes/building.shp");
-	file shape_file_roads <- file("../includes/road.shp");
-	file shape_file_bounds <- file("../includes/bounds.shp");
+	//file shape_file_buildings <- file("../includes/building.shp");
+	//file shape_file_roads <- file("../includes/road.shp");
+	//file shape_file_bounds <- file("../includes/bounds.shp");
+	file shape_file_buildings <- file("../includes/buildings_viena_d.shp");
+	file shape_file_roads <- file("../includes/roads_viena_d.shp");
+	file shape_file_bounds <- file("../includes/bounds_viena_d.shp");
+
 	geometry shape <- envelope(shape_file_bounds);
 	float step <- 1 #mn;
 //	float step <- 10 #mn;
