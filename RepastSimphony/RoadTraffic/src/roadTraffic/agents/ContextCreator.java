@@ -156,7 +156,7 @@ public class ContextCreator implements ContextBuilder {
 		numAgents = Math.min(startlist.size(), endlist.size());
 
 		for (int i=0; i<numAgents; i++) {
-			PersonAgent person = new PersonAgent(startlist.get(i), endlist.get(i), homelist.get(i), worklist.get(i),net);		
+			PersonAgent person = new PersonAgent(startlist.get(i), endlist.get(i), homelist.get(i), worklist.get(i), net, i);		
 			context.add(person);
 			Point geom = geography.getGeometry(homelist.get(i)).getCentroid();
 			geography.move(person, geom);
