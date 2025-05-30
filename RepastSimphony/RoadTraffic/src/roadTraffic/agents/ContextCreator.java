@@ -88,7 +88,7 @@ public class ContextCreator implements ContextBuilder {
 		do {
 			for (Object resi : context.getRandomObjects(ResidentialAgent.class,	numAgents)){
 				ResidentialAgent resia = (ResidentialAgent)resi;
-				homelist.add(resia);
+				//homelist.add(resia);
 				Coordinate coord = geography.getGeometry(resia).getCoordinate();
 				
 				//System.out.print(coord + ";");
@@ -97,7 +97,8 @@ public class ContextCreator implements ContextBuilder {
 				
 				//TODO: Can this be done in a better way?
 				// repast.simphony.query.space.graph.NetPathWithin<T> ??????
-				Envelope envelope = new Envelope(coord.x - 0.001, coord.x + 0.001, coord.y - 0.001, coord.y + 0.001);
+				//Envelope envelope = new Envelope(coord.x - 0.001, coord.x + 0.001, coord.y - 0.001, coord.y + 0.001);
+				Envelope envelope = new Envelope(coord.x - 50, coord.x + 50, coord.y - 50, coord.y + 50);
 				Iterable<RoadAgent> nearObjects = geography.getObjectsWithin(envelope, RoadAgent.class);
 				// Search for the closest one
 				RoadAgent a = null;
@@ -109,7 +110,11 @@ public class ContextCreator implements ContextBuilder {
 						dist = (float)coord.distance(coordr);
 					}
 				}
-				startlist.add(a);
+				if (a!= null) {
+					startlist.add(a);
+					homelist.add(resia);
+				}
+				
 			}
 		}while (numAgentsCount < numAgents);	
 
@@ -120,14 +125,15 @@ public class ContextCreator implements ContextBuilder {
 		do {
 			for (Object resi : context.getRandomObjects(IndustrialAgent.class,	numAgents)){ 
 				IndustrialAgent resia = (IndustrialAgent)resi;
-				worklist.add(resia);
+				//worklist.add(resia);
 				Coordinate coord = geography.getGeometry(resia).getCoordinate();
 				
 				numAgentsCount++;
 
 				//TODO: Can this be done in a better way?
 				// repast.simphony.query.space.graph.NetPathWithin<T> ??????
-				Envelope envelope = new Envelope(coord.x - 0.001, coord.x + 0.001, coord.y - 0.001, coord.y + 0.001);
+				//Envelope envelope = new Envelope(coord.x - 0.001, coord.x + 0.001, coord.y - 0.001, coord.y + 0.001);
+				Envelope envelope = new Envelope(coord.x - 50, coord.x + 50, coord.y - 50, coord.y + 50);
 				Iterable<RoadAgent> nearObjects = geography.getObjectsWithin(envelope, RoadAgent.class);
 				// Search for the closest one
 				RoadAgent a = null;
@@ -139,10 +145,16 @@ public class ContextCreator implements ContextBuilder {
 						dist = (float)coord.distance(coordr);
 					}
 				}
-				endlist.add(a);
+				if (a!= null) {
+					endlist.add(a);
+					worklist.add(resia);
+				}
+
 			}
 		}while (numAgentsCount < numAgents);
 		
+		numAgents = Math.min(startlist.size(), endlist.size());
+
 		for (int i=0; i<numAgents; i++) {
 			PersonAgent person = new PersonAgent(startlist.get(i), endlist.get(i), homelist.get(i), worklist.get(i),net);		
 			context.add(person);
