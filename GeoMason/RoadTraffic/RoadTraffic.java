@@ -127,9 +127,11 @@ public class RoadTraffic extends SimState
             //URL roadsDB = GridlockData.class.getResource("roads.dbf");
 			//File localShpFile = new File("data/roads.shp");
 			//File localDbfFile = new File("data/roads.dbf");            
-			File localShpFile = new File("data/road.shp");
-			File localDbfFile = new File("data/road.dbf");            
-			final URL roadsFile = localShpFile.toURI().toURL();
+			//File localShpFile = new File("data/road.shp");
+			//File localDbfFile = new File("data/road.dbf");            
+            File localShpFile = new File("data/roads_viena_d.shp");
+			File localDbfFile = new File("data/roads_viena_d.dbf");  
+            final URL roadsFile = localShpFile.toURI().toURL();
             final URL roadsDB = localDbfFile.toURI().toURL();
             ShapeFileImporter.read(roadsFile, roadsDB, roads, maskedRoad);
 
@@ -148,8 +150,10 @@ public class RoadTraffic extends SimState
             //URL areasDB = GridlockData.class.getResource("areas.dbf");
 			//localShpFile = new File("data/areas.shp");
 			//localDbfFile = new File("data/areas.dbf");            
-			localShpFile = new File("data/building.shp");
-			localDbfFile = new File("data/building.dbf");            
+			//localShpFile = new File("data/building.shp");
+			//localDbfFile = new File("data/building.dbf");
+            localShpFile = new File("data/buildings_viena_d.shp");
+			localDbfFile = new File("data/buildings_viena_d.dbf");             
 			final URL areasFile = localShpFile.toURI().toURL();
             final URL areasDB = localDbfFile.toURI().toURL();
             ShapeFileImporter.read(areasFile, areasDB, buildings, maskedBuildings);
