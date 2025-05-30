@@ -73,7 +73,8 @@ to setup
   ;show (word "gis:world-envelope: " gis:world-envelope)
   ;show (word "world-width: " world-width " world-height: " world-height)
 
-  let distance-gis-world haversine (item 0 gis:world-envelope) (item 2 gis:world-envelope) (item 1 gis:world-envelope) (item 3 gis:world-envelope)
+  ;let distance-gis-world haversine (item 0 gis:world-envelope) (item 2 gis:world-envelope) (item 1 gis:world-envelope) (item 3 gis:world-envelope) ;For degree CRS
+  let distance-gis-world sqrt ( ((item 1 gis:world-envelope) - (item 0 gis:world-envelope)) ^ 2 + ((item 3 gis:world-envelope) - (item 2 gis:world-envelope)) ^ 2) ;For meter CRS
   set distance-factor ( distance-gis-world / sqrt (world-width * world-width + world-height * world-height) )
   ;show distance-factor
 
