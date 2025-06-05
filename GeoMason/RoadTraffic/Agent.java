@@ -217,15 +217,15 @@ public final class Agent implements Steppable
 //        return val * linkDirection * factor;
 
         double dist = 0;
-        int i = currentIndex;
+        double i = currentIndex;
 
         if (linkDirection == 1){
 
 
-            while(i < (segment.size()-1)){
+            while(i < (segment.getEndIndex()-1)){
                 i++;
 
-                dist += segment.getCoordinate(i-1).distance(segment.getCoordinate(i));
+                dist += segment.extractPoint(i-1).distance(segment.extractPoint(i));
 
                 if (dist >= val*1*1000/60) break; //dist:meters; val:Km/h; 1 minute
                 
@@ -233,7 +233,7 @@ public final class Agent implements Steppable
         }else if (pathDirection == -1){
             while(i > 0){
                 i--;
-                dist += segment.getCoordinate(i+1).distance(segment.getCoordinate(i));
+                dist += segment.extractPoint(i+1).distance(segment.extractPoint(i));
                 if (dist >= val*1*1000/60) break; //dist:meters; val:Km/h; 1 minute
                 
             }
@@ -382,7 +382,7 @@ public final class Agent implements Steppable
         //     transitionToNextEdge(startIndex - currentIndex);
         //     }
         // }
-
+        }
     ///////////// HELPER FUNCTIONS ////////////////////////////
 
 
