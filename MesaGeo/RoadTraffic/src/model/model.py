@@ -6,6 +6,7 @@ import geopandas as gpd
 import mesa
 import mesa_geo as mg
 import pandas as pd
+import numpy as np
 from shapely.geometry import Point
 
 from src.agent.building import Building
@@ -50,7 +51,10 @@ class AgentsAndNetworks(mesa.Model):
         walkway_file=script_directory / "../../data/road2.shp",
 #        driveway_file: str,
         num_commuters=50,
-        commuter_speed=0.5, #m/s
+        commuter_speed=5.0, # km/k
+        commuter_speed_min=5.0,  # km/h
+        commuter_speed_max=10.0,  # km/h
+
         model_crs="epsg:3857",
         show_walkway=False,
 #        show_driveway=False,
@@ -62,7 +66,7 @@ class AgentsAndNetworks(mesa.Model):
         self.space = Campus(crs=model_crs)
         self.num_commuters = num_commuters
 
-        Commuter.SPEED = commuter_speed * 300.0  # meters per tick (5 minutes)
+        Commuter.SPEED = (1000.0 / 60.0) * (commuter_speed_min + np.random.rand() * (commuter_speed_max - commuter_speed_min))
 
         self._load_buildings_from_file(buildings_file, crs=model_crs, campus=campus)
         self._load_road_vertices_from_file(walkway_file, crs=model_crs, campus=campus)
