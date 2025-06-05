@@ -50,7 +50,9 @@ public class Agent extends DGeomSteppable
     Coordinate homeBuildingCoordinate = null;
     Coordinate workBuildingCoordinate = null;
     transient GeomPlanarGraphEdge lastEdge = null;
-    private double moveRate = 0.2; //Km/h
+    private double moveRate = 5.0; //Km/h
+    private double moveRate_min = 5.0; //Km/h
+    private double moveRate_max = 10.0; //Km/h
     transient GeomPlanarGraphEdge currentEdge = null;
     transient ArrayList<GeomPlanarGraphDirectedEdge> pathFromHomeToWork; 
     CoordinateList pathFromHomeToWorkCoordList = new CoordinateList();
@@ -125,6 +127,7 @@ public class Agent extends DGeomSteppable
         startWork = random.nextInt((maxWorkStart - minWorkStart)) + minWorkStart;
         endWork = random.nextInt((maxWorkEnd - minWorkEnd)) + minWorkEnd;
         
+        moveRate = random.nextDouble() * (moveRate_max - moveRate_min) + moveRate_min; //Km/h
                    
         }
 
