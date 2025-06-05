@@ -53,6 +53,8 @@ public final class Agent implements Steppable
     // How much to move the agent by in each step()
 //    private double moveRate = .001;
     private double moveRate = 5;
+    private double moveRate_min = 5; // minimum speed in Km/h
+    private double moveRate_max = 10; // maximum speed in Km/h
     // Used by agent to walk along line segment
     private LengthIndexedLine segment = null;
     double startIndex = 0.0; // start position of current line
@@ -135,7 +137,9 @@ public final class Agent implements Steppable
         Random random = new Random();    
         startWork = random.nextInt((maxWorkStart - minWorkStart)) + minWorkStart;
         endWork = random.nextInt((maxWorkEnd - minWorkEnd)) + minWorkEnd;
-           
+        
+        moveRate = moveRate_min + (moveRate_max - moveRate_min) * random.nextDouble();
+
         }
 
 
