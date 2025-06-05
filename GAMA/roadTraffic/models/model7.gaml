@@ -25,8 +25,8 @@ global {
 	int max_work_start <- 8;
 	int min_work_end <- 16; 
 	int max_work_end <- 20; 
-	float min_speed <- 1.0 #km / #h;
-	float max_speed <- 5.0 #km / #h; 
+	float min_speed <- 5.0 #km / #h;
+	float max_speed <- 10.0 #km / #h; 
 	float destroy <- 0.02;
 	int repair_time <- 2 ;
 	graph the_graph;
