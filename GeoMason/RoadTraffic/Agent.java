@@ -218,11 +218,11 @@ public final class Agent implements Steppable
 
         double dist = 0;
         double i = currentIndex;
-
+        //System.out.println(this + " progress 0: currentIndex: " + currentIndex + " linkDirection: " + linkDirection + " pathDirection: " + pathDirection + " val: " + val + " segment.getEndIndex(): " + segment.getEndIndex() + " indexOnPath: " + indexOnPath );
         if (linkDirection == 1){
 
 
-            while(i < (segment.getEndIndex()-1)){
+            while(i <= (segment.getEndIndex())){
                 i++;
 
                 dist += segment.extractPoint(i-1).distance(segment.extractPoint(i));
@@ -230,8 +230,8 @@ public final class Agent implements Steppable
                 if (dist >= val*1*1000/60) break; //dist:meters; val:Km/h; 1 minute
                 
             }
-        }else if (pathDirection == -1){
-            while(i > 0){
+        }else if (linkDirection == -1){
+            while(i >= 0){
                 i--;
                 dist += segment.extractPoint(i+1).distance(segment.extractPoint(i));
                 if (dist >= val*1*1000/60) break; //dist:meters; val:Km/h; 1 minute
@@ -239,6 +239,8 @@ public final class Agent implements Steppable
             }
         }
 
+
+        //System.out.println(this + " progress 1: i: " + i + " dist: " + dist);
         return i;
 
         }
@@ -302,12 +304,12 @@ public final class Agent implements Steppable
         
         // check to see if the progress has taken the current index beyond its goal
         // given the direction of movement. If so, proceed to the next edge
-        if (linkDirection == 1 && currentIndex > endIndex)
+        if (linkDirection == 1 && currentIndex >= endIndex)
             {
             Coordinate currentPos = segment.extractPoint(endIndex);
             updatePosition(currentPos);
             transitionToNextEdge(currentIndex - endIndex);
-            } else if (linkDirection == -1 && currentIndex < startIndex)
+            } else if (linkDirection == -1 && currentIndex <= startIndex)
             {
             Coordinate currentPos = segment.extractPoint(startIndex);
             updatePosition(currentPos);
@@ -316,7 +318,7 @@ public final class Agent implements Steppable
             { // just update the position!
             Coordinate currentPos = segment.extractPoint(currentIndex);
             updatePosition(currentPos);
-            //System.out.println(this + ": currentIndex: " + currentIndex);
+            //System.out.println(this + " : currentIndex: " + currentIndex);
             if (updatePath && pathDirection == 1) 
                 {     
                 findNewAStarPath(world); //TODO: Dona null sovint, problema amb el punt de partida
@@ -331,7 +333,7 @@ public final class Agent implements Steppable
     /** Flip the agent's path around */
     void flipPath()
         {
-        //System.out.println(this + ": flipPath: ");
+        //System.out.println(this + " : flipPath: ");
         reachedDestination = false;
         pathDirection = -pathDirection;
         linkDirection = -linkDirection;
@@ -353,7 +355,7 @@ public final class Agent implements Steppable
 
         // update the counter for where the index on the path is
         indexOnPath += pathDirection;
-
+        //System.out.println(this + " : transitionToNextEdge: indexOnPath: " + indexOnPath + " pathDirection: " + pathDirection);
         // check to make sure the Agent has not reached the end
         // of the path already
         if ((pathDirection > 0 && indexOnPath >= pathFromHomeToWork.size())
@@ -423,6 +425,7 @@ public final class Agent implements Steppable
         // check to ensure that Agent is moving in the right direction
         double distanceToStart = line.getStartPoint().distance(location.geometry),
             distanceToEnd = line.getEndPoint().distance(location.geometry);
+        //System.out.println(this + " Agent.setupEdge: distanceToStart: " + distanceToStart + " distanceToEnd: " + distanceToEnd);
         if (distanceToStart <= distanceToEnd)
             { // closer to start
             currentIndex = startIndex;
@@ -432,6 +435,8 @@ public final class Agent implements Steppable
             currentIndex = endIndex;
             linkDirection = -1;
             }
+
+        //System.out.println(this + " Agent.setupEdge: currentIndex: " + currentIndex + " linkDirection: " + linkDirection);
 
         }
 
