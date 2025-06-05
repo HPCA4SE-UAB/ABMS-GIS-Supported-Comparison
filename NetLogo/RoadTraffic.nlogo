@@ -23,7 +23,7 @@ persons-own [
   working-place
   start-work    ;En hores, ticks in minuts
   end-work
-  speed         ; en m/s
+  speed         ; en km/h
   position-steps ; ticks en els que estem en una posició
   path-to-living-place
   path-to-working-place
