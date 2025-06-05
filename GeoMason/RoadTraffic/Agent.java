@@ -211,7 +211,32 @@ public final class Agent implements Steppable
 //        double factor = 1000 * edgeLength / (traffic * 5);
 //        factor = Math.min(1, factor);
 //        return val * linkDirection * factor;
-        return val * linkDirection;
+
+        double dist = 0;
+        int i = currentIndex;
+
+        if (linkDirection == 1){
+
+
+            while(i < (segment.size()-1)){
+                i++;
+
+                dist += segment.getCoordinate(i-1).distance(segment.getCoordinate(i));
+
+                if (dist >= val*1*1000/60) break; //dist:meters; val:Km/h; 1 minute
+                
+            }
+        }else if (pathDirection == -1){
+            while(i > 0){
+                i--;
+                dist += segment.getCoordinate(i+1).distance(segment.getCoordinate(i));
+                if (dist >= val*1*1000/60) break; //dist:meters; val:Km/h; 1 minute
+                
+            }
+        }
+
+        return i;
+
         }
 
 
@@ -269,8 +294,7 @@ public final class Agent implements Steppable
         }
         
         // move along the current segment
-        speed = progress(moveRate);
-        currentIndex += speed;
+        currentIndex = progress(moveRate);
         
         // check to see if the progress has taken the current index beyond its goal
         // given the direction of movement. If so, proceed to the next edge
@@ -341,19 +365,19 @@ public final class Agent implements Steppable
         GeomPlanarGraphEdge edge =
             (GeomPlanarGraphEdge) pathFromHomeToWork.get(indexOnPath).getEdge();
         setupEdge(edge);
-        speed = progress(residualMove);
-        currentIndex += speed;
+        //speed = progress(residualMove);
+        //currentIndex += speed;
 
         // check to see if the progress has taken the current index beyond its goal
         // given the direction of movement. If so, proceed to the next edge
-        if (linkDirection == 1 && currentIndex > endIndex)
-            {
-            transitionToNextEdge(currentIndex - endIndex);
-            } else if (linkDirection == -1 && currentIndex < startIndex)
-            {
-            transitionToNextEdge(startIndex - currentIndex);
-            }
-        }
+        // if (linkDirection == 1 && currentIndex > endIndex)
+        //     {
+        //     transitionToNextEdge(currentIndex - endIndex);
+        //     } else if (linkDirection == -1 && currentIndex < startIndex)
+        //     {
+        //     transitionToNextEdge(startIndex - currentIndex);
+        //     }
+        // }
 
     ///////////// HELPER FUNCTIONS ////////////////////////////
 
