@@ -225,8 +225,8 @@ to create-people
   let max-work-start 8
   let min-work-end 16
   let max-work-end 20
-  let min-speed 0.1  ;m/s
-  let max-speed 0.5 ;m/s
+  let min-speed 5  ;km/h
+  let max-speed 10 ;km/h
 
   repeat nb-people [
     create-persons 1 [
@@ -276,7 +276,7 @@ to move-people
     ifelse objective = "resting" and path-to-living-place != false[
       ifelse (actual-position != living-place) and (actual-position != ([centroid] of living-place)) [
         let next-position (item (actual-position-index + 1) path-to-living-place)
-        ifelse ( (distance-factor * (distance next-position)) <= (speed * position-steps * 60.0))[ ;ticks en minuts
+        ifelse ( (distance-factor * (distance next-position)) <= (speed * position-steps * 1000.0 / 60.0))[ ;ticks en minuts
           set actual-position-index (actual-position-index + 1)
           set position-steps 0
           if next-position = living-place [set actual-position-index 0]
@@ -312,7 +312,7 @@ to move-people
     ] [
       ifelse (actual-position != working-place) and (actual-position != ([centroid] of working-place)) [
         let next-position (item (actual-position-index + 1) path-to-working-place)
-        ifelse ( (distance-factor * (distance next-position)) <= (speed * position-steps * 60.0))[ ;ticks en minuts
+        ifelse ( (distance-factor * (distance next-position)) <= (speed * position-steps * 1000.0 / 60.0))[ ;ticks en minuts
           set actual-position-index (actual-position-index + 1)
           set position-steps 0
           if next-position = working-place [set actual-position-index 0]
