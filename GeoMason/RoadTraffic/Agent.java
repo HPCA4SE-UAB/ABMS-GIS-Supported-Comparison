@@ -260,8 +260,9 @@ public final class Agent implements Steppable
         //System.out.printf("RoadTraffic.step[%s]Time %02d:%02d\n", (gstate.getGoToWork())?"ToWork":"ToHome", hours, minutes);
 	
         // check that we've been placed on an Edge
-        //System.out.println("reachedDestination: " + reachedDestination);
         boolean toWork = ((RoadTraffic) state).goToWork;
+        //System.out.println(this + " reachedDestination: " + reachedDestination + " hours:minutes " + hours + ":" + minutes + " startWork: " + startWork + " endWork: " + endWork + " toWork: " + toWork);
+
         if (segment == null)
             {
             return;
@@ -290,11 +291,11 @@ public final class Agent implements Steppable
             //System.out.println("Do not move because (toWork && (hours < startWork))");
         	return; //Do not move
         }
-        if (!toWork && (hours < endWork) && (hours > startWork)) {
+        if (!toWork && (hours < endWork) && (hours >= startWork)) {
         	//System.out.println("Do not move because (!toWork && (hours < endWork) && (hours > startWork))");
         	return; //Do not move   
         }
-        if (toWork && (hours > endWork)) {
+        if (toWork && (hours >= endWork)) {
         	//System.out.println("Do not move because (toWork && (hours > endWork))");
         	return; //Do not move
         }
