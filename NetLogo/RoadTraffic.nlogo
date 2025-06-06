@@ -54,16 +54,16 @@ to setup
   ; Note that setting the coordinate system here is optional, as
   ; long as all of your datasets use the same coordinate system.
   ;gis:load-coordinate-system (word "includes/road2.prj")
-  gis:load-coordinate-system (word "includes/roads_viena_d.prj")
+  gis:load-coordinate-system (word "includes/roads_barcelona_d.prj")
 
 
   ; Load all of our datasets
   ;set road-dataset gis:load-dataset "includes/road2.shp"
   ;set building-dataset gis:load-dataset "includes/building2.shp"
   ;set bounds-dataset gis:load-dataset "includes/bounds2.shp"
-  set road-dataset gis:load-dataset "includes/roads_viena_d.shp"
-  set building-dataset gis:load-dataset "includes/buildings_viena_d.shp"
-  set bounds-dataset gis:load-dataset "includes/bounds_viena_d.shp"
+  set road-dataset gis:load-dataset "includes/roads_barcelona_d.shp"
+  set building-dataset gis:load-dataset "includes/buildings_barcelona_d.shp"
+  set bounds-dataset gis:load-dataset "includes/bounds_barcelona_d.shp"
 
 
   ; Set the world envelope to the union of all of our dataset's envelopes
@@ -136,7 +136,6 @@ to create-residentials-industries
     ;Find the nearest vertex and set its type_
     let feature-position gis:location-of (gis:centroid-of vector-feature)
     let v min-one-of vertices [distancexy (item 0 feature-position) (item 1 feature-position) ]
-    ;show v
 
     create-buildings 1
     [
@@ -152,7 +151,10 @@ to create-residentials-industries
 
     ask v [
       set centroid mybuilding
-      set type_ ifelse-value (building-type = "Industrial") [2] [1]]
+      set type_ 0
+      if building-type = "industrial" [set type_ 2]
+      if building-type = "Residential" [set type_ 1]
+    ]
   ]
 end
 
@@ -175,12 +177,14 @@ to create-roads
             ;let _destruction_coeff 1  ;Inicialment totes les carreteres estan arreglades
             ifelse any? vertices with [(xcor = item 0 location and ycor = item 1 location) ] ; if there is not a road-vertex here already
              [
+                ;show (word "1")
                 let vertice-at-location one-of vertices with [xcor = item 0 location and ycor = item 1 location]
                 ; Do not create a vertice because there is already one
                 ;; create link to previous node
                 ifelse previous-node-pt = nobody
                 [] ; first vertex in feature
                 [ask vertice-at-location [
+                  ;show (word "1.1 " vertice-at-location)
                   let _separation (distance-factor * (distance previous-node-pt))
                   ;show _separation
                   ;let _weight (_destruction_coeff * _separation)
@@ -189,6 +193,7 @@ to create-roads
                 set previous-node-pt vertice-at-location
               ]
              [
+                ;show (word "2")
              create-vertices 1
                 [set xcor item 0 location
                   set ycor item 1 location
@@ -201,6 +206,7 @@ to create-roads
                   ifelse previous-node-pt = nobody
                   [] ; first vertex in feature
                   [
+                    ;show (word "2.1")
                     let _separation (distance-factor * (distance previous-node-pt))
                     ;show _separation
                     ;let _weight (_destruction_coeff * _separation)
