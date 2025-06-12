@@ -189,8 +189,8 @@ to create-roads
                   ;show _separation
                   ;let _weight (_destruction_coeff * _separation)
                   let _weight _destruction_coeff
-                  ;if previous-node-pt != vertice-at-location
-                  create-link-with previous-node-pt [set hidden? false set weight _weight set separation _separation set destruction_coeff _destruction_coeff set color rgb min (list 255 (255 * (destruction_coeff - 1))) max (list 0 (255 - 255 * (destruction_coeff - 1))) 0]] ] ; create link to previous node
+                  if previous-node-pt != vertice-at-location
+                  [create-link-with previous-node-pt [set hidden? false set weight _weight set separation _separation set destruction_coeff _destruction_coeff set color rgb min (list 255 (255 * (destruction_coeff - 1))) max (list 0 (255 - 255 * (destruction_coeff - 1))) 0]] ] ]; create link to previous node
                   set previous-node-pt vertice-at-location
               ]
              [
