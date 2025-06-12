@@ -268,10 +268,8 @@ to create-people
       ;ask source [ set cami_ nw:path-to target ] ;
       ask source [ set cami_ nw:turtles-on-weighted-path-to target weight] ;
       set path-to-living-place cami_
-      if path-to-working-place != false [ ;show  path-to-working-place
-        ask working-place [set size 0.5 set color green]
-        ask living-place [set size 0.5 set color green]
-      ]
+      ask working-place [set size 0.5 set color green]
+      ask living-place [set size 0.5 set color green]
       ;if path-to-living-place != false [show path-to-living-place ]
 
     ]
