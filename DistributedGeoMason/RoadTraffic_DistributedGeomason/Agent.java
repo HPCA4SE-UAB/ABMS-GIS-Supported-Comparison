@@ -142,6 +142,12 @@ public class Agent extends DGeomSteppable
         {
         findNewAStarPath(state);
 
+        //if (pathFromHomeToWork == null) System.out.println("PID:" + state.getPID() + " ID:" + this.toIDString() + " NULL pathFromHomeToWork");
+        if (pathFromHomeToWork == null)
+        {
+            return false; // no path found
+        }
+ 
         if (pathFromHomeToWork.isEmpty())
             {
             System.out.println("Initialization of agent failed: it is located in a part "
@@ -250,9 +256,13 @@ public class Agent extends DGeomSteppable
         
         int hours = (int)((time / 60) % 24);
         int minutes = (int)(time % 60.0);
-        double hoursminutes = (double)hours + minutes/60.0;      
+        double hoursminutes = (double)hours + minutes/60.0;
 
-        //System.out.println("PID:" + gstate.getPID() +  " ID:" + this.toIDString() + " step " + pathDirection + " " + hours + ":" + minutes + " ReachedDestination: " + reachedDestination + " Coordinate:" + indexOnPathCoordList + " " + pathFromHomeToWorkCoordList.getCoordinate(indexOnPathCoordList));
+        if (pathFromHomeToWork == null) return; // no path found, so do nothing
+        if (pathFromHomeToWorkCoordList == null) return; // no path found, so do nothing
+        if (pathFromHomeToWork.size() == 0) return; // no path found, so do nothing      
+         
+        System.out.println("PID:" + gstate.getPID() +  " ID:" + this.toIDString() + " step " + pathDirection + " " + hours + ":" + minutes + " ReachedDestination: " + reachedDestination + " Coordinate:" + indexOnPathCoordList + " " + pathFromHomeToWorkCoordList.getCoordinate(indexOnPathCoordList));
         //System.out.println("PID:" + gstate.getPID() +  " ID:" + this.toIDString() + " Agent step " + pathDirection + " " + hours + ":" + minutes);
 
         // Route is calculated at the beginning of every day

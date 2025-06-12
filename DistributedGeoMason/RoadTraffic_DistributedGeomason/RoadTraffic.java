@@ -96,7 +96,7 @@ public class RoadTraffic extends DSimState
 
 
     public final DGeomVectorField<Agent> agents;
-    ArrayList<Agent> agentList = new ArrayList<Agent>();
+    ArrayList<Agent> agentList = new ArrayList<Agent>(); //This list is needed?
     // system parameter: can force agents to go to or from work at any time
  
     int numberAgents = 100;
@@ -124,8 +124,8 @@ public class RoadTraffic extends DSimState
 		//File localDbfFile = new File("data/roads.dbf");            
 		//File localShpFile = new File("data/road.shp");
 		//File localDbfFile = new File("data/road.dbf");
-        File localShpFile = new File("data/roads_viena_d.shp");
-        File localDbfFile = new File("data/roads_viena_d.dbf");
+        File localShpFile = new File("data/roads_barcelona_d.shp");
+        File localDbfFile = new File("data/roads_barcelona_d.dbf");
 		try{            
 			final URL roadsFile = localShpFile.toURI().toURL();
         	final URL roadsDB = localDbfFile.toURI().toURL();
@@ -157,8 +157,8 @@ public class RoadTraffic extends DSimState
 		//localDbfFile = new File("data/areas.dbf");            
 		//localShpFile = new File("data/building.shp");
 		//localDbfFile = new File("data/building.dbf");            
-		localShpFile = new File("data/buildings_viena_d.shp");
-        localDbfFile = new File("data/buildings_viena_d.dbf");
+		localShpFile = new File("data/buildings_barcelona_d.shp");
+        localDbfFile = new File("data/buildings_barcelona_d.dbf");
         try{            
 			final URL areasFile = localShpFile.toURI().toURL();
 			final URL areasDB = localDbfFile.toURI().toURL();
@@ -366,6 +366,7 @@ public class RoadTraffic extends DSimState
 
 	                if (!successfulStart)
                         {
+                            System.out.println("Agent not started, retrying...");
                         continue; // DON'T ADD IT if it's bad
                         }
 	                
