@@ -258,11 +258,10 @@ public class Agent extends DGeomSteppable
         int minutes = (int)(time % 60.0);
         double hoursminutes = (double)hours + minutes/60.0;
 
-        if (pathFromHomeToWork == null) return; // no path found, so do nothing
         if (pathFromHomeToWorkCoordList == null) return; // no path found, so do nothing
-        if (pathFromHomeToWork.size() == 0) return; // no path found, so do nothing      
+        if (pathFromHomeToWorkCoordList.size() == 0) return; // no path found, so do nothing      
          
-        System.out.println("PID:" + gstate.getPID() +  " ID:" + this.toIDString() + " step " + pathDirection + " " + hours + ":" + minutes + " ReachedDestination: " + reachedDestination + " Coordinate:" + indexOnPathCoordList + " " + pathFromHomeToWorkCoordList.getCoordinate(indexOnPathCoordList));
+        //System.out.println("PID:" + gstate.getPID() +  " ID:" + this.toIDString() + " step " + pathDirection + " " + hours + ":" + minutes + " ReachedDestination: " + reachedDestination + " Coordinate:" + indexOnPathCoordList + " " + pathFromHomeToWorkCoordList.getCoordinate(indexOnPathCoordList));
         //System.out.println("PID:" + gstate.getPID() +  " ID:" + this.toIDString() + " Agent step " + pathDirection + " " + hours + ":" + minutes);
 
         // Route is calculated at the beginning of every day
@@ -434,11 +433,8 @@ public class Agent extends DGeomSteppable
 	 */
 
     public void migrated(DSimState state)  { 
-        //System.out.println("PID:" + state.getPID() + "ID:" + this.toIDString() + " migrated -----------------------------------------" );
         //System.out.println("PID:" + state.getPID() + " ID:" + this.toIDString() + " migrated -----------------------------------------" );
-
-        //System.out.println("PID:" + state.getPID() + " ID:" + this.toIDString() + " pathFromHomeToWorkCoordList: " + pathFromHomeToWorkCoordList);
-        
+        //System.out.println("PID:" + state.getPID() +  " ID:" + this.toIDString() + " step " + pathDirection + " ReachedDestination: " + reachedDestination + " Coordinate:" + indexOnPathCoordList + " " + pathFromHomeToWorkCoordList.getCoordinate(indexOnPathCoordList));
     }
 
 
