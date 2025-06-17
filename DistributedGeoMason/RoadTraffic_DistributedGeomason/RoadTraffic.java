@@ -103,7 +103,7 @@ public class RoadTraffic extends DSimState
 
 
 
-    /**
+    /** 
      * Constructor
      */
     public RoadTraffic(long seed)
