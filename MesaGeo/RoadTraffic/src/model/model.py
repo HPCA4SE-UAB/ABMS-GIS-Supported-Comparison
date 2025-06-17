@@ -46,16 +46,20 @@ class AgentsAndNetworks(mesa.Model):
     def __init__(
         self,
         campus="ub",
-        data_crs="epsg:4326",
-        buildings_file=script_directory / "../../data/building2.shp",
-        walkway_file=script_directory / "../../data/road2.shp",
+        # data_crs="epsg:4326",
+        # buildings_file=script_directory / "../../data/building2.shp",
+        # walkway_file=script_directory / "../../data/road2.shp",
+        data_crs="epsg:25831",
+        buildings_file=script_directory / "../../data/buildings_barcelona_c.shp",
+        walkway_file=script_directory / "../../data/roads_barcelona_c.shp",
 #        driveway_file: str,
         num_commuters=50,
         commuter_speed=5.0, # km/k
         commuter_speed_min=5.0,  # km/h
         commuter_speed_max=10.0,  # km/h
 
-        model_crs="epsg:3857",
+        #model_crs="epsg:3857",
+        model_crs="epsg:25831",
         show_walkway=False,
 #        show_driveway=False,
     ) -> None:
