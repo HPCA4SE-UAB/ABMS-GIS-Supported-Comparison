@@ -43,17 +43,50 @@ def get_rounded_coordinate(
     return round(float_coordinate[0]), round(float_coordinate[1])
 
 
-def segmented(lines: gpd.GeoSeries) -> gpd.GeoSeries:
-    def _segmented(linestring: LineString) -> List[LineString]:
-        return [
-            LineString((start_node, end_node))
-            for start_node, end_node in zip(
-                linestring.coords[:-1], linestring.coords[1:]
-            )
-            if start_node != end_node
-        ]
+# def segmented(lines: gpd.GeoSeries) -> gpd.GeoSeries:
+#     def _segmented(linestring: LineString) -> List[LineString]:
+#         return [
+#             LineString((start_node, end_node))
+#             for start_node, end_node in zip(
+#                 linestring.coords[:-1], linestring.coords[1:]
+#             )
+#             if start_node != end_node
+#         ]
 
-    return gpd.GeoSeries([segment for line in lines for segment in _segmented(line)])
+#     return gpd.GeoSeries([segment for line in lines for segment in _segmented(line)])
+
+def segmented(lines: gpd.GeoSeries) -> gpd.GeoSeries:
+    """
+    Splits LineString and MultiLineString geometries in a GeoSeries into
+    individual segments (two-point LineStrings) using GeoPandas explode.
+
+    Args:
+        lines (gpd.GeoSeries): A GeoSeries containing LineString or
+                                MultiLineString geometries.
+
+    Returns:
+        gpd.GeoSeries: A new GeoSeries where each entry is a single segment.
+    """
+
+    # First, explode any MultiLineStrings into individual LineStrings
+    # This will create a new GeoSeries where each entry is a simple LineString
+    # even if it originated from a MultiLineString.
+    # Note: Explode returns a GeoDataFrame by default, so we extract the geometry column.
+    exploded_lines = lines.explode(index_parts=False).geometry
+
+    all_segments = []
+
+    for linestring in exploded_lines:
+        # At this point, we are guaranteed that 'linestring' is a LineString
+        # (or None if there were empty geometries, which we should handle or filter)
+        if isinstance(linestring, LineString) and not linestring.is_empty:
+            for start_node, end_node in zip(linestring.coords[:-1], linestring.coords[1:]):
+                if start_node != end_node:
+                    all_segments.append(LineString((start_node, end_node)))
+
+    return gpd.GeoSeries(all_segments, crs=lines.crs)
+
+
 
 
 # reference: https://gis.stackexchange.com/questions/367228/using-shapely-interpolate-to-evenly-re-sample-points-on-a-linestring-geodatafram
@@ -81,7 +114,8 @@ class UnitTransformer:
     _meter2degree: pyproj.Transformer
 
     def __init__(
-        self, degree_crs=pyproj.CRS("EPSG:4326"), meter_crs=pyproj.CRS("EPSG:3857")
+        #self, degree_crs=pyproj.CRS("EPSG:4326"), meter_crs=pyproj.CRS("EPSG:3857")
+        self, degree_crs=pyproj.CRS("EPSG:25831"), meter_crs=pyproj.CRS("EPSG:25831")
     ):
         self._degree2meter = pyproj.Transformer.from_crs(
             degree_crs, meter_crs, always_xy=True
