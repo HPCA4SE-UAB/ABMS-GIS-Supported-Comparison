@@ -269,7 +269,8 @@ public class ContextCreator implements ContextBuilder {
 				geom = (LineString)line.getGeometryN(0);
 				
 				// Read the feature attributes and ....
-				long id = (long)feature.getAttribute("FID");
+				//long id = (long)feature.getAttribute("FID");
+				long id = ((Integer) feature.getAttribute("FID")).longValue();
 				double weight = 1+Math.random();
 				
 				Coordinate[] coords = geom.getCoordinates();
