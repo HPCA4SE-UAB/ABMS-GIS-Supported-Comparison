@@ -69,14 +69,14 @@ public class ContextCreator implements ContextBuilder {
 				
 		// Create an area in which to create agents.  This border is loaded from a shapefile.
 		//String boundaryFilename = "./data/bounds2.shp";
-		String boundaryFilename = "./data/bounds_viena_d.shp";
+		String boundaryFilename = "./data/bounds_barcelona_d.shp"; 
 		List<SimpleFeature> features = loadFeaturesFromShapefile(boundaryFilename);
 		Geometry boundary = (MultiPolygon)features.iterator().next().getDefaultGeometry();
 		
 		//loadFeatures( "data/road2.shp", context, geography);		
 		//loadFeatures( "data/building2.shp", context, geography);
-		loadFeatures( "data/roads_viena_d.shp", context, geography);			
-		loadFeatures( "data/buildings_viena_d.shp", context, geography);
+		loadFeatures( "data/roads_barcelona_d.shp", context, geography);			
+		loadFeatures( "data/buildings_barcelona_d.shp", context, geography);
 
 		
 		List<RoadAgent> startlist=new ArrayList<RoadAgent>();
