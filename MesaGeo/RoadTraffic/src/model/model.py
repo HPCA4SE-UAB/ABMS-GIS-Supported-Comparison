@@ -78,8 +78,8 @@ class AgentsAndNetworks(mesa.Model):
         self.got_to_destination = 0
         self._create_commuters()
         self.day = 0
-        self.hour = 5
-        self.minute = 55
+        self.hour = 0
+        self.minute = 0
 
         self.datacollector = mesa.DataCollector(
             model_reporters={
@@ -154,7 +154,7 @@ class AgentsAndNetworks(mesa.Model):
         self.datacollector.collect(self)
 
     def __update_clock(self) -> None:
-        self.minute += 5
+        self.minute += 1
         if self.minute == 60:
             if self.hour == 23:
                 self.hour = 0
