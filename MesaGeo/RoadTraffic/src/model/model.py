@@ -53,7 +53,7 @@ class AgentsAndNetworks(mesa.Model):
         buildings_file=script_directory / "../../data/buildings_barcelona_d.shp",
         walkway_file=script_directory / "../../data/roads_barcelona_d.shp",
 #        driveway_file: str,
-        num_commuters=50,
+        num_commuters=100,
         commuter_speed=5.0, # km/k
         commuter_speed_min=5.0,  # km/h
         commuter_speed_max=10.0,  # km/h
