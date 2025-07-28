@@ -158,6 +158,8 @@ public class RoadTraffic extends SimState
             final URL areasDB = localDbfFile.toURI().toURL();
             ShapeFileImporter.read(areasFile, areasDB, buildings, maskedBuildings);
             
+            MBR.expandToInclude(buildings.getMBR());
+
             Bag allBuildings = buildings.getGeometries();
             // Itera sobre los edificios y agrega a "residences" y "workplaces" en funcion del atributo NATURE
             for (Object obj : allBuildings) {
@@ -169,19 +171,27 @@ public class RoadTraffic extends SimState
                         // Agrega el edificio 
                         residences.addGeometry(building);
                     }
-
+                    // Verifica si el atributo "NATURE" es igual a "residential"
+                    if (natureAttr != null && natureAttr.toString().contains("residential")) {
+                        // Agrega el edificio 
+                        residences.addGeometry(building);
+                    }
                     // Verifica si el atributo "NATURE" es igual a "Industrial"
                     if (natureAttr != null && natureAttr.toString().contains("Industrial")) {
                         // Agrega el edificio 
                     	workplaces.addGeometry(building);
                     }
-                    
+                    // Verifica si el atributo "NATURE" es igual a "industrial"
+                    if (natureAttr != null && natureAttr.toString().contains("industrial")) {
+                        // Agrega el edificio 
+                    	workplaces.addGeometry(building);
+                    }
                 }
             }
          
-            MBR.expandToInclude(buildings.getMBR());
-            MBR.expandToInclude(residences.getMBR()); //Cal?
-            MBR.expandToInclude(workplaces.getMBR()); //Cal?
+            //MBR.expandToInclude(buildings.getMBR());
+            //MBR.expandToInclude(residences.getMBR()); //Cal?
+            //MBR.expandToInclude(workplaces.getMBR()); //Cal?
             
 
             createNetwork();
