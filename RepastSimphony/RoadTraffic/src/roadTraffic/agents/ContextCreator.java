@@ -248,7 +248,7 @@ public class ContextCreator implements ContextBuilder {
 
 				if (natureBuilding.equals("Residential")) {
 					agent = new ResidentialAgent(natureBuilding);				
-				} else if (natureBuilding.equals("Industrial")) {
+				} else if (natureBuilding.equals("industrial")) {
 					agent = new IndustrialAgent(natureBuilding);	 			
 				}
 
