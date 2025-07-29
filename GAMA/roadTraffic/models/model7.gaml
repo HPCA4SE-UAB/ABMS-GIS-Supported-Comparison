@@ -44,7 +44,7 @@ global {
 		
 		
 		list<building> residential_buildings <- building where (each.type="Residential");
-		list<building> industrial_buildings <- building  where (each.type="Industrial") ;
+		list<building> industrial_buildings <- building  where (each.type="industrial") ;
 		create people number: nb_people {
 			speed <- rnd(min_speed, max_speed);
 			start_work <- rnd (min_work_start, max_work_start);
