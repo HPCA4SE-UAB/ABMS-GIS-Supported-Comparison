@@ -186,7 +186,7 @@ public class RoadTraffic extends DSimState
         		}
 
         		// Verifica si el atributo "NATURE" es igual a "Industrial"
-        		if (natureAttr != null && natureAttr.toString().contains("Industrial")) {
+        		if (natureAttr != null && natureAttr.toString().contains("industrial")) {
         		// Agrega el edificio 
         			workplaces.addGeometry(building);
         		}
