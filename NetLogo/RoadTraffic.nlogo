@@ -110,13 +110,21 @@ to draw-roads-buildings-bounds
   gis:draw road-dataset 1
 
   foreach gis:feature-list-of building-dataset [ vector-feature ->
-    ifelse gis:property-value vector-feature "NATURE" = "Residential" [
+    if gis:property-value vector-feature "NATURE" = "Residential" [
       gis:set-drawing-color yellow
       gis:draw vector-feature 1
-    ][
+
+    ]
+    if gis:property-value vector-feature "NATURE" = "industrial" [
       gis:set-drawing-color blue
       gis:draw vector-feature 1
+
     ]
+    if gis:property-value vector-feature "NATURE" != "industrial" and  gis:property-value vector-feature "NATURE" != "Residential" [
+      gis:set-drawing-color white
+      gis:draw vector-feature 1
+    ]
+
   ]
 
   gis:set-drawing-color white
