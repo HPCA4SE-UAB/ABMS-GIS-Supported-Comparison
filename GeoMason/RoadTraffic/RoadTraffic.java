@@ -129,8 +129,8 @@ public class RoadTraffic extends SimState
 			//File localDbfFile = new File("data/roads.dbf");            
 			//File localShpFile = new File("data/road.shp");
 			//File localDbfFile = new File("data/road.dbf");            
-            File localShpFile = new File("data/roads_viena_d.shp");
-			File localDbfFile = new File("data/roads_viena_d.dbf");  
+            File localShpFile = new File("data/roads_barcelona_d.shp");
+			File localDbfFile = new File("data/roads_barcelona_d.dbf");  
             final URL roadsFile = localShpFile.toURI().toURL();
             final URL roadsDB = localDbfFile.toURI().toURL();
             ShapeFileImporter.read(roadsFile, roadsDB, roads, maskedRoad);
@@ -152,8 +152,8 @@ public class RoadTraffic extends SimState
 			//localDbfFile = new File("data/areas.dbf");            
 			//localShpFile = new File("data/building.shp");
 			//localDbfFile = new File("data/building.dbf");
-            localShpFile = new File("data/buildings_viena_d.shp");
-			localDbfFile = new File("data/buildings_viena_d.dbf");             
+            localShpFile = new File("data/buildings_barcelona_d.shp");
+			localDbfFile = new File("data/buildings_barcelona_d.dbf");             
 			final URL areasFile = localShpFile.toURI().toURL();
             final URL areasDB = localDbfFile.toURI().toURL();
             ShapeFileImporter.read(areasFile, areasDB, buildings, maskedBuildings);
@@ -170,16 +170,6 @@ public class RoadTraffic extends SimState
                     if (natureAttr != null && natureAttr.toString().contains("Residential")) {
                         // Agrega el edificio 
                         residences.addGeometry(building);
-                    }
-                    // Verifica si el atributo "NATURE" es igual a "residential"
-                    if (natureAttr != null && natureAttr.toString().contains("residential")) {
-                        // Agrega el edificio 
-                        residences.addGeometry(building);
-                    }
-                    // Verifica si el atributo "NATURE" es igual a "Industrial"
-                    if (natureAttr != null && natureAttr.toString().contains("Industrial")) {
-                        // Agrega el edificio 
-                    	workplaces.addGeometry(building);
                     }
                     // Verifica si el atributo "NATURE" es igual a "industrial"
                     if (natureAttr != null && natureAttr.toString().contains("industrial")) {
@@ -227,7 +217,7 @@ public class RoadTraffic extends SimState
                     int hours = (int)((time / 60) % 24);
                     int minutes = (int)(time % 60.0);      
                     System.out.printf("RoadTraffic.step(%d)[%s]Time %02d:%02d %d\n", nsteps, (gstate.getGoToWork())?"ToWork":"ToHome", hours, minutes, System.nanoTime());
-                
+
                     if (nsteps == 1440) // 60*24*1
                         {
                         state.finish();
