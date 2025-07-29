@@ -24,12 +24,13 @@ class Building(mg.GeoAgent):
  
         self.entrance = None
         self.name = str(uuid.uuid4())
+        self.function = 0
 #        self.function = randrange(3)
 #        print(self.unique_id, nature[self.unique_id-1]) # TODO: Debug
-        if nature[self.unique_id-1] == "Industrial":
+        if nature[self.unique_id-1] == "industrial":
             self.function = 1
-        else:
-            self.function = 2            
+        if nature[self.unique_id-1] == "Residential":
+            self.function = 2
 
     def __repr__(self) -> str:
         return (
