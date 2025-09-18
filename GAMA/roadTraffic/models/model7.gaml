@@ -68,8 +68,8 @@ global {
 	}*/
 
 	reflex printTime{
-		write string(cycle) sample(machine_time);
-		save string(cycle) sample(machine_time) to: "gama_trace.txt" rewrite: false format: "text";
+		write string(cycle) sample(gama.machine_time);
+		save (string(cycle) sample(gama.machine_time) + "\n") to: "gama_trace.txt" rewrite: false format: "text";
 	}
 
 	reflex halting when : cycle = 60*24*1 {
