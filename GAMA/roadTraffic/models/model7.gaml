@@ -1,8 +1,8 @@
 /**
 * Name: Automatic repair of roads
-* Author:
+* Author: GAMA
 * Description: 7th part of the tutorial: Road Traffic
-* Tags: transport
+* Description: model obtained from the GAMA Library models -> Tutorials -> Road Traffic -> Model 07.gaml
 */
 
 model tutorial_gis_city_traffic
