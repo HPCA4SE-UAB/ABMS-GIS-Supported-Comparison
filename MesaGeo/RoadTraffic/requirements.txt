@@ -139,7 +139,7 @@ sniffio==1.3.1
 solara==1.44.0
 solara-server==1.44.0
 solara-ui==1.44.0
-soupsieve==2.6
+soupsieve==2.9
 -e git+https://github.com/projectmesa/mesa-examples@7cac1a853182d8bc50f57bce61eb3f692a5cf6ab#egg=src&subdirectory=gis/agents_and_networks
 stack-data==0.6.3
 starlette==0.45.3
