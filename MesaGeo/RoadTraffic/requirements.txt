@@ -85,7 +85,7 @@ mistune==3.1.1
 momepy==0.9.1
 mypy-extensions==1.0.0
 nbclient==0.10.2
-nbconvert==7.16.6
+nbconvert==7.17.1
 nbformat==5.10.4
 nest-asyncio==1.6.0
 networkx==3.4.2
